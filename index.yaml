@@ -75994,6 +75994,34 @@ entries:
     - https://github.com/grafana/helm-charts/releases/download/mimir-distributed-6.3.0-weekly.408/mimir-distributed-6.3.0-weekly.408.tgz
     version: 6.3.0-weekly.408
   - apiVersion: v2
+    appVersion: 3.2.7
+    created: "2026-11-30T18:13:54.933686538Z"
+    dependencies:
+    - alias: minio
+      condition: minio.enabled
+      name: minio
+      repository: https://charts.min.io/
+      version: 5.4.0
+    - alias: grafana-agent-operator
+      condition: metaMonitoring.grafanaAgent.installOperator
+      name: grafana-agent-operator
+      repository: https://grafana.github.io/helm-charts
+      version: 0.5.2
+    - alias: rollout_operator
+      condition: rollout_operator.enabled
+      name: rollout-operator
+      repository: https://grafana.github.io/helm-charts
+      version: 0.50.1
+    description: Grafana Mimir
+    digest: 3793f0d0fbe6a4ee8ba3a9c7f88e858cfa5864d0926ee61e729e1f2200a06e63
+    home: https://grafana.com/docs/helm-charts/mimir-distributed/latest/
+    icon: https://grafana.com/static/img/logos/logo-mimir.svg
+    kubeVersion: ^1.32.0-0
+    name: mimir-distributed
+    urls:
+    - https://github.com/grafana/helm-charts/releases/download/mimir-distributed-6.2.3/mimir-distributed-6.2.3.tgz
+    version: 6.2.3
+  - apiVersion: v2
     appVersion: 3.2.3
     created: "2026-10-26T09:47:45.77622472Z"
     dependencies:
@@ -114859,4 +114887,4 @@ entries:
     urls:
     - https://github.com/grafana/helm-charts/releases/download/tempo-vulture-0.1.0/tempo-vulture-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-30T10:33:30.185878068Z"
+generated: "2026-11-30T18:13:54.957774933Z"
