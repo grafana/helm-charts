@@ -4,7 +4,7 @@ Helm chart for deploying [Grafana rollout-operator](https://github.com/grafana/r
 
 # rollout-operator
 
-![Version: 0.56.0](https://img.shields.io/badge/Version-0.56.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v0.42.0](https://img.shields.io/badge/AppVersion-v0.42.0-informational?style=flat-square)
+![Version: 0.57.0](https://img.shields.io/badge/Version-0.57.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v0.42.0](https://img.shields.io/badge/AppVersion-v0.42.0-informational?style=flat-square)
 
 Grafana rollout-operator
 
@@ -82,6 +82,7 @@ The operator always requires its CRDs to be present in the cluster, so the chart
 | image.repository | string | `"grafana/rollout-operator"` |  |
 | image.tag | string | `""` | Overrides the image tag whose default is the chart appVersion. |
 | imagePullSecrets | list | `[]` |  |
+| leaderElection.enabled | bool | `false` | Enable Lease leader election (rollout-operator v0.41.0 or later). Only the elected leader runs the controller and serves webhooks; the other replicas stand by and take over when its Lease expires. With webhooks enabled, the Service then selects only the leader, so a ServiceMonitor scrapes only the leader. Lease timings can be set with `extraArgs`, e.g. `-leader-election.lease-duration=15s`. |
 | minReadySeconds | int | `10` |  |
 | nameOverride | string | `""` |  |
 | namespaceSelector | object | `{"matchExpressions":[]}` | Namespace selector applied to all webhooks. Defaults to restricting to the release namespace. See https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/#matching-requests-namespaceselector |
@@ -90,6 +91,7 @@ The operator always requires its CRDs to be present in the cluster, so the chart
 | podLabels | object | `{}` | Pod (extra) Labels |
 | podSecurityContext | object | `{"runAsNonRoot":true,"seccompProfile":{"type":"RuntimeDefault"}}` | Pod-level security context. Meets the Pod Security Standards `restricted` profile. runAsUser is deliberately left unset: the image is distroless `:nonroot` and already runs as uid 65532, so pinning a uid here would only break overrides. To remove a default, set that key to null. An empty map ({}) keeps all defaults. |
 | priorityClassName | string | `""` |  |
+| replicas | int | `1` | Number of rollout-operator replicas. More than one requires `leaderElection.enabled`. |
 | resources.limits.memory | string | `"200Mi"` |  |
 | resources.requests.cpu | string | `"100m"` |  |
 | resources.requests.memory | string | `"100Mi"` |  |
