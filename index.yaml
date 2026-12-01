@@ -100251,6 +100251,29 @@ entries:
     version: 0.1.0
   synthetic-monitoring-agent:
   - apiVersion: v2
+    appVersion: v0.71.1
+    created: "2026-12-01T13:58:34.93830811Z"
+    description: Grafana Synthetic Monitoring agent, to run private probes on Kubernetes.
+    digest: 5b6d680bc9059e3df023e952c24dd9e1833555fc75eef05cd6ddeb56bec63c8f
+    home: https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/set-up/set-up-private-probes/
+    icon: https://raw.githubusercontent.com/grafana/grafana/main/public/img/grafana_icon.svg
+    keywords:
+    - grafana
+    - synthetic-monitoring
+    - private-probe
+    kubeVersion: '>=1.27.0-0'
+    maintainers:
+    - name: grafana/synthetic-monitoring-be
+      url: https://github.com/orgs/grafana/teams/synthetic-monitoring-be
+    name: synthetic-monitoring-agent
+    sources:
+    - https://github.com/grafana/synthetic-monitoring-agent
+    - https://github.com/grafana/crocochrome
+    type: application
+    urls:
+    - https://github.com/grafana/helm-charts/releases/download/synthetic-monitoring-agent-2.0.2/synthetic-monitoring-agent-2.0.2.tgz
+    version: 2.0.2
+  - apiVersion: v2
     appVersion: v0.71.0
     created: "2026-11-20T08:38:43.275866524Z"
     description: Grafana Synthetic Monitoring agent, to run private probes on Kubernetes.
@@ -114915,4 +114938,4 @@ entries:
     urls:
     - https://github.com/grafana/helm-charts/releases/download/tempo-vulture-0.1.0/tempo-vulture-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-01T01:34:11.92989241Z"
+generated: "2026-12-01T13:58:34.967172235Z"
