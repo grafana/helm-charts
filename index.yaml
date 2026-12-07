@@ -4404,6 +4404,18 @@ entries:
     version: 1.0.0
   cloudcost-exporter:
   - apiVersion: v2
+    appVersion: 1.16.5
+    created: "2026-12-07T20:56:25.48346968Z"
+    description: Cloud Cost Exporter exports cloud provider agnostic cost metrics
+      to Prometheus.
+    digest: 137157f0b568d06f307ced1cd44ec1ce99e607ef918e784f3e1f56713b4dee47
+    home: https://github.com/grafana/cloudcost-exporter
+    name: cloudcost-exporter
+    type: application
+    urls:
+    - https://github.com/grafana/helm-charts/releases/download/cloudcost-exporter-1.1.20/cloudcost-exporter-1.1.20.tgz
+    version: 1.1.20
+  - apiVersion: v2
     appVersion: 1.16.4
     created: "2026-11-19T13:54:07.586663611Z"
     description: Cloud Cost Exporter exports cloud provider agnostic cost metrics
@@ -115044,4 +115056,4 @@ entries:
     urls:
     - https://github.com/grafana/helm-charts/releases/download/tempo-vulture-0.1.0/tempo-vulture-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-06T12:21:23.769665644Z"
+generated: "2026-12-07T20:56:25.50677288Z"
