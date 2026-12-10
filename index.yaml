@@ -2,6 +2,22 @@ apiVersion: v1
 entries:
   alloy:
   - apiVersion: v2
+    appVersion: v1.22.1
+    created: "2026-12-10T03:06:17.647143561Z"
+    dependencies:
+    - condition: crds.create
+      name: crds
+      repository: ""
+      version: 0.0.0
+    description: Grafana Alloy
+    digest: 8824f0eef40576212d2ad7dc4cfc08ffe6423e768354ce057b71406d172a107b
+    icon: https://raw.githubusercontent.com/grafana/alloy/main/docs/sources/assets/alloy_icon_orange.svg
+    name: alloy
+    type: application
+    urls:
+    - https://github.com/grafana/helm-charts/releases/download/alloy-1.16.1/alloy-1.16.1.tgz
+    version: 1.16.1
+  - apiVersion: v2
     appVersion: v1.22.0
     created: "2026-11-13T15:10:48.469469055Z"
     dependencies:
@@ -115207,4 +115223,4 @@ entries:
     urls:
     - https://github.com/grafana/helm-charts/releases/download/tempo-vulture-0.1.0/tempo-vulture-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-09T09:41:51.986239433Z"
+generated: "2026-12-10T03:06:17.653916403Z"
