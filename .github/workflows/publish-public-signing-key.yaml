@@ -25,12 +25,15 @@ jobs:
           persist-credentials: false
 
       - name: Fetch public signing key from Vault
-        uses: grafana/shared-workflows/actions/get-vault-secrets@28361cdb22223e5f1e34358c86c20908e7248760 # get-vault-secrets-v1.1.0
+        id: get-secrets
+        uses: grafana/shared-workflows/actions/get-vault-secrets@9db747257befb42b5a69e806d2eb3f722110e0e0 # get-vault-secrets/v2.2.1
         with:
           repo_secrets: |
             PUBLIC_KEY=helm-chart-signing-key:public_key
 
       - name: Convert ASCII-armored key to binary GPG keyring
+        env:
+          PUBLIC_KEY: ${{ fromJSON(steps.get-secrets.outputs.secrets).PUBLIC_KEY }}
         run: |
           printf '%s' "${PUBLIC_KEY}" | gpg --dearmor > pubkey.gpg
 

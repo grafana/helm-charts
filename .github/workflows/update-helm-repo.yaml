@@ -127,19 +127,19 @@ jobs:
       - name: Retrieve GitHub App credentials from Vault
         if: inputs.github_app == '' && env.VAULT_REPO_SECRET_NAME != ''
         id: get-secrets
-        uses: grafana/shared-workflows/actions/get-vault-secrets@28361cdb22223e5f1e34358c86c20908e7248760 # get-vault-secrets-v1.1.0
+        uses: grafana/shared-workflows/actions/get-vault-secrets@9db747257befb42b5a69e806d2eb3f722110e0e0 # get-vault-secrets/v2.2.1
         with:
           repo_secrets: |
             GITHUB_APP_ID=${{ env.VAULT_REPO_SECRET_NAME }}:app-id
             PRIVATE_KEY=${{ env.VAULT_REPO_SECRET_NAME }}:private-key
 
       - name: Generate GitHub App Token
-        if: inputs.github_app == '' && env.GITHUB_APP_ID != ''
+        if: inputs.github_app == '' && (fromJSON(steps.get-secrets.outputs.secrets || '{}').GITHUB_APP_ID || env.GITHUB_APP_ID) != ''
         id: app-token
         uses: actions/create-github-app-token@29824e69f54612133e76f7eaac726eef6c875baf # v2
         with:
-          app-id: ${{ env.GITHUB_APP_ID }}
-          private-key: ${{ env.PRIVATE_KEY }}
+          app-id: ${{ fromJSON(steps.get-secrets.outputs.secrets || '{}').GITHUB_APP_ID || env.GITHUB_APP_ID }}
+          private-key: ${{ fromJSON(steps.get-secrets.outputs.secrets || '{}').PRIVATE_KEY || env.PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
           # AUTHTOKEN only operates on the central helm-charts repository (checkout gh-pages,
           # create the release, and push the index.yaml commit), so scope the token to that
@@ -153,6 +153,7 @@ jobs:
           APP_TOKEN: ${{ steps.app-token.outputs.token }}
           GATB_TOKEN: ${{ steps.get-github-app-token.outputs.token }}
           GITHUB_APP_INPUT: ${{ inputs.github_app }}
+          GITHUB_APP_ID: ${{ fromJSON(steps.get-secrets.outputs.secrets || '{}').GITHUB_APP_ID || env.GITHUB_APP_ID }}
         run: |
           if [[ -n "${GITHUB_APP_INPUT}" ]]; then
             echo "AUTHTOKEN=${GATB_TOKEN}" >> $GITHUB_ENV
@@ -251,8 +252,9 @@ jobs:
           echo "Chart signing enabled (from ${CR_CONFIGFILE}): ${enabled}"
 
       - name: Fetch GPG signing key from Vault
+        id: get-gpg-secrets
         if: steps.signing.outputs.enabled == 'true'
-        uses: grafana/shared-workflows/actions/get-vault-secrets@28361cdb22223e5f1e34358c86c20908e7248760 # get-vault-secrets-v1.1.0
+        uses: grafana/shared-workflows/actions/get-vault-secrets@9db747257befb42b5a69e806d2eb3f722110e0e0 # get-vault-secrets/v2.2.1
         with:
           repo_secrets: |
             GPG_PRIVATE_KEY=helm-chart-signing-key:private_key
@@ -264,6 +266,9 @@ jobs:
         env:
           GPG_KEYRING: "${{ runner.temp }}/secring.gpg"
           GPG_PASSPHRASE_FILE: "${{ runner.temp }}/gpg-passphrase"
+          GPG_PRIVATE_KEY: ${{ fromJSON(steps.get-gpg-secrets.outputs.secrets || '{}').GPG_PRIVATE_KEY }}
+          GPG_PASSPHRASE: ${{ fromJSON(steps.get-gpg-secrets.outputs.secrets || '{}').GPG_PASSPHRASE }}
+          GPG_KEY_NAME: ${{ fromJSON(steps.get-gpg-secrets.outputs.secrets || '{}').GPG_KEY_NAME }}
         run: |
           mkdir -p "${HOME}/.gnupg"
           chmod 0700 "${HOME}/.gnupg"
@@ -282,7 +287,7 @@ jobs:
           # Signing config consumed by `cr`. cr signs only when cr.yaml sets `sign: true`; when it
           # does not these are inert (the keyring/passphrase files won't exist, cr won't read them,
           # and CR_KEY is empty because the Vault step did not run).
-          CR_KEY: ${{ env.GPG_KEY_NAME }}
+          CR_KEY: ${{ fromJSON(steps.get-gpg-secrets.outputs.secrets || '{}').GPG_KEY_NAME }}
           CR_KEYRING: "${{ runner.temp }}/secring.gpg"
           CR_PASSPHRASE_FILE: "${{ runner.temp }}/gpg-passphrase"
         run: |
