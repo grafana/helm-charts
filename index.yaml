@@ -1127,6 +1127,34 @@ entries:
     version: 1.0.0
   alloy-operator:
   - apiVersion: v2
+    appVersion: 1.17.0
+    created: "2026-12-14T16:22:06.198996178Z"
+    dependencies:
+    - condition: crds.deployAlloyCRD
+      name: alloy-crd
+      repository: https://grafana.github.io/helm-charts
+      version: 1.0.1
+    - condition: crds.deployPodLogsCRD
+      name: podlogs-crd
+      repository: ""
+      version: 0.0.0
+    description: Grafana Alloy Operator, providing innovative ways for creating instances
+      of Grafana Alloy.
+    digest: eba59d06197725ae10fc431da97b7c4df71c4a4a546f602b4b91487af0e2df6c
+    icon: https://raw.githubusercontent.com/grafana/grafana/main/public/img/grafana_icon.svg
+    maintainers:
+    - email: pete.wall@grafana.com
+      name: petewall
+    - email: tyler.helmuth@grafana.com
+      name: TylerHelmuth
+    name: alloy-operator
+    sources:
+    - https://github.com/grafana/alloy-operator
+    type: application
+    urls:
+    - https://github.com/grafana/helm-charts/releases/download/alloy-operator-0.11.0/alloy-operator-0.11.0.tgz
+    version: 0.11.0
+  - apiVersion: v2
     appVersion: 1.16.0
     created: "2026-12-01T01:34:11.901186918Z"
     dependencies:
@@ -115343,4 +115371,4 @@ entries:
     urls:
     - https://github.com/grafana/helm-charts/releases/download/tempo-vulture-0.1.0/tempo-vulture-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-14T12:25:13.009016606Z"
+generated: "2026-12-14T16:22:06.220833283Z"
