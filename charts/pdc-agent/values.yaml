@@ -45,8 +45,8 @@ securityContext:
   runAsNonRoot: true
   privileged: false
   allowPrivilegeEscalation: false
-  # -- Enable running in a read-only root filesystem.
-  readOnlyRootFilesystem: false
+  # -- Mount a writable 50Mi emptyDir at /home/pdc/ for SSH files and keep the root filesystem read-only. Set to false to retain the previous writable root filesystem.
+  readOnlyRootFilesystem: true
 
 resources:
   requests:
