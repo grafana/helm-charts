@@ -99614,6 +99614,23 @@ entries:
     version: 0.1.1
   rollout-operator:
   - apiVersion: v2
+    appVersion: v0.43.0
+    created: "2026-12-14T04:32:41.198588439Z"
+    dependencies:
+    - condition: crds.enabled
+      name: crds
+      repository: ""
+      version: 0.1.0
+    description: Grafana rollout-operator
+    digest: e30dca45be60e2a641cae5a422a15fe2c3524ac9936e8510a600f7a211ca3f00
+    home: https://github.com/grafana/rollout-operator
+    kubeVersion: ^1.19.0-0
+    name: rollout-operator
+    type: application
+    urls:
+    - https://github.com/grafana/helm-charts/releases/download/rollout-operator-0.57.0/rollout-operator-0.57.0.tgz
+    version: 0.57.0
+  - apiVersion: v2
     appVersion: v0.42.0
     created: "2026-11-24T01:06:40.44793024Z"
     dependencies:
@@ -115282,4 +115299,4 @@ entries:
     urls:
     - https://github.com/grafana/helm-charts/releases/download/tempo-vulture-0.1.0/tempo-vulture-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-11T18:05:45.017609908Z"
+generated: "2026-12-14T04:32:41.20316284Z"
