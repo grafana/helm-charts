@@ -10,6 +10,16 @@ global:
 # -- Number of old ReplicaSets to retain
 revisionHistoryLimit: 10
 
+# -- Number of rollout-operator replicas. More than one requires `leaderElection.enabled`.
+replicas: 1
+
+leaderElection:
+  # -- Enable Lease leader election (rollout-operator v0.41.0 or later). Only the elected leader runs
+  # the controller and serves webhooks; the other replicas stand by and take over when its Lease expires.
+  # With webhooks enabled, the Service then selects only the leader, so a ServiceMonitor scrapes only the leader.
+  # Lease timings can be set with `extraArgs`, e.g. `-leader-election.lease-duration=15s`.
+  enabled: false
+
 image:
   repository: grafana/rollout-operator
   registry: docker.io

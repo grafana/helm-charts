@@ -15,6 +15,9 @@ rules:
   - get
   - watch
   - delete
+  {{- if .Values.leaderElection.enabled }}
+  - patch
+  {{- end }}
 - apiGroups:
   - apps
   resources:
@@ -38,6 +41,16 @@ rules:
   - get
   - list
   - watch
+{{- if .Values.leaderElection.enabled }}
+- apiGroups:
+  - coordination.k8s.io
+  resources:
+  - leases
+  verbs:
+  - get
+  - create
+  - update
+{{- end }}
 {{- if .Values.webhooks.enabled }}
 - apiGroups:
     - rollout-operator.grafana.com

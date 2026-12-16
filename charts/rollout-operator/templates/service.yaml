@@ -26,4 +26,8 @@ spec:
     {{- end }}
   selector:
     {{- include "rollout-operator.selectorLabels" . | nindent 4 }}
+    {{- if and .Values.webhooks.enabled .Values.leaderElection.enabled }}
+    # Only the elected leader serves webhook requests.
+    rollout-operator.grafana.com/leader: "true"
+    {{- end }}
 {{- end -}}

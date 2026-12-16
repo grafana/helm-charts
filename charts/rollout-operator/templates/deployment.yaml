@@ -10,7 +10,10 @@ metadata:
   labels:
     {{- include "rollout-operator.labels" . | nindent 4 }}
 spec:
-  replicas: 1
+  {{- if and (gt (int .Values.replicas) 1) (not .Values.leaderElection.enabled) }}
+  {{- fail "replicas > 1 requires leaderElection.enabled=true, so that only one rollout-operator is active" }}
+  {{- end }}
+  replicas: {{ .Values.replicas }}
   revisionHistoryLimit: {{ .Values.revisionHistoryLimit }}
   minReadySeconds: {{ .Values.minReadySeconds }}
   selector:
@@ -61,11 +64,21 @@ spec:
           - -server-tls.self-signed-cert.dns-name={{ include "rollout-operator.fullname" . }}.{{ .Release.Namespace }}.svc
           - -replica-templates.watch-enabled=true
           {{- end }}
+          {{- if .Values.leaderElection.enabled }}
+          - -leader-election.enabled=true
+          {{- end }}
           {{- range .Values.extraArgs  }}
           - {{ . }}
           {{- end }}
-          {{- if .Values.extraEnv }}
+          {{- if or .Values.leaderElection.enabled .Values.extraEnv }}
           env:
+            {{- if .Values.leaderElection.enabled }}
+            # The leader labels its own pod so the webhook Service routes to it.
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            {{- end }}
             {{- with .Values.extraEnv }}
               {{- toYaml . | nindent 12 }}
             {{- end }}
