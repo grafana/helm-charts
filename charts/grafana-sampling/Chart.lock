@@ -1,9 +1,9 @@
 dependencies:
 - name: alloy
   repository: https://grafana.github.io/helm-charts
-  version: 1.4.0
+  version: 1.17.0
 - name: alloy
   repository: https://grafana.github.io/helm-charts
-  version: 1.4.0
-digest: sha256:fd683be5718a051784d8551306e81a4127bba3f49269307876a9b2c2d892d412
-generated: "2025-11-05T19:36:17.581435-08:00"
+  version: 1.17.0
+digest: sha256:608787c030f08943b48c45c1fde93ad2f9bf011ad8ff689ea74b919238b0adf7
+generated: "2026-12-17T13:14:26.281201817Z"
