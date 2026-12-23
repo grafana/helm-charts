@@ -56554,6 +56554,42 @@ entries:
     version: 1.0.0
   loki:
   - apiVersion: v2
+    appVersion: 3.6.21
+    created: "2026-12-23T23:03:22.366927177Z"
+    dependencies:
+    - alias: minio
+      condition: minio.enabled
+      name: minio
+      repository: https://charts.min.io/
+      version: 5.4.0
+    - alias: grafana-agent-operator
+      condition: monitoring.selfMonitoring.grafanaAgent.installOperator
+      name: grafana-agent-operator
+      repository: https://grafana.github.io/helm-charts
+      version: 0.5.2
+    - alias: rollout_operator
+      condition: rollout_operator.enabled
+      name: rollout-operator
+      repository: https://grafana.github.io/helm-charts
+      version: 0.52.0
+    description: Helm chart for Grafana Enterprise Logs supporting monolithic, simple
+      scalable, and microservices modes.
+    digest: 0bab0107864bf03dd4718674cf3bfb2de5875027e39427c249599e8c75a5f4c3
+    home: https://grafana.github.io/helm-charts
+    icon: https://grafana.com/docs/loki/latest/logo_and_name.png
+    maintainers:
+    - name: trevorwhitney
+    - name: jeschkies
+    name: loki
+    sources:
+    - https://github.com/grafana/loki
+    - https://grafana.com/oss/loki/
+    - https://grafana.com/docs/loki/latest/
+    type: application
+    urls:
+    - https://github.com/grafana/helm-charts/releases/download/helm-loki-7.8.0/loki-7.8.0.tgz
+    version: 7.8.0
+  - apiVersion: v2
     appVersion: 3.6.20
     created: "2026-11-19T00:56:27.896842962Z"
     dependencies:
@@ -115527,4 +115563,4 @@ entries:
     urls:
     - https://github.com/grafana/helm-charts/releases/download/tempo-vulture-0.1.0/tempo-vulture-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-15T11:41:49.0244421Z"
+generated: "2026-12-23T23:03:22.396040155Z"
